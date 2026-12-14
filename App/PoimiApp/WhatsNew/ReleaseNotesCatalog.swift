@@ -51,6 +51,22 @@ enum ReleaseNotesCatalog {
                         The photo viewer opens larger on iPad, and day swipes no longer leave photos showing \
                         through the sidebar. Nearby days load ahead for faster switching.
                         """)
+            ]),
+        ReleaseNote(
+            version: "1.1.1",
+            highlights: [
+                .init(symbol: "trash",
+                      headline: "Deleting albums",
+                      detail: "Poimi no longer crashes when you delete your only album or one that’s still loading photos."),
+                .init(symbol: "ipad",
+                      headline: "Saving on iPad",
+                      detail: "If you save again while a save is in progress, Poimi adds your new picks to the same album in Photos."),
+                .init(symbol: "checklist",
+                      headline: "Clearer counts",
+                      detail: """
+                        Saving from Overview now shows how many photos and videos you reviewed. \
+                        When you reset progress, the confirmation button shows how many picks you’ll lose.
+                        """)
             ])
     ]
 
