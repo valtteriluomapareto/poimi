@@ -80,35 +80,16 @@ concurrency:
 jobs:
   deploy:
     name: Build & upload to TestFlight
-    runs-on: macos-26
+    runs-on: xcode-27
     # Binds the required-reviewer gate + scopes the deploy secrets to this job only.
     environment: testflight
-
-    env:
-      # Keep IDENTICAL to ci.yml's XCODE_VERSION to avoid toolchain pin drift.
-      XCODE_VERSION: "26.3"
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Select Xcode ${{ env.XCODE_VERSION }}
-        # NOTE: kept byte-for-byte identical to ci.yml's "Select Xcode" step so the
-        # deploy build uses the exact toolchain PR CI validated. Update both together.
-        run: |
-          APP="/Applications/Xcode_${XCODE_VERSION}.app"
-          if [ ! -d "$APP" ]; then
-            APP="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)"
-            echo "::warning::Pinned Xcode ${XCODE_VERSION} not found on the runner; falling back to ${APP:-<none>}. Update XCODE_VERSION to track the image."
-          fi
-          if [ -z "$APP" ] || [ ! -d "$APP" ]; then
-            echo "::error::No Xcode 26.x found on the runner. Available:"
-            ls -d /Applications/Xcode*.app 2>/dev/null || true
-            exit 1
-          fi
-          echo "Using $APP"
-          sudo xcode-select -s "$APP/Contents/Developer"
-          xcodebuild -version
+      - name: Select and verify Xcode and the iOS SDK
+        run: ./Scripts/select-ci-xcode.sh
 
       - name: Set up Ruby + bundler
         uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1.321.0
