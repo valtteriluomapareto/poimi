@@ -1,6 +1,3 @@
-More ways to review your albums:
-
-• Review photos only, photos and videos, or videos only. Switching keeps your picks and marked-done days.
-• Mark all days unreviewed to go through an album again while keeping every pick. Reset all progress now clearly explains what it clears.
-• The photo viewer opens larger on iPad, and swiping between days no longer leaves photos showing through the sidebar.
-• Nearby days load ahead for faster switching, and pacing estimates stay accurate with every media filter.
+• Poimi no longer crashes when you delete your only album or one that’s still loading photos.
+• If you save again while a save is in progress, Poimi adds your new picks to the same album in Photos.
+• Saving from Overview now shows how many photos and videos you reviewed. When you reset progress, the confirmation button shows how many picks you’ll lose.

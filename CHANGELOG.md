@@ -7,17 +7,17 @@ worth telling users about, in plain language (not a commit log). The format foll
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-12-14
+
 ### Fixed
-- Saving an album to Photos straight from its overview, without opening a day first, now
-  counts the days you've reviewed on the completion screen instead of showing none.
-- Deleting an album while it's still loading its photos (for example from the iPad
-  sidebar) no longer crashes the app.
-- Deleting your only album after opening it no longer crashes the app.
-- The "Reset all progress" confirmation now says how many picks it discards ("Discard 34
-  picks") instead of showing raw formatting codes on the button.
-- On iPad, opening an album again from the sidebar while it's still being saved to Photos,
-  then saving it again, no longer creates a second Photos album: the screen shows the save
-  already in progress, then adds any photos you picked in between.
+- Deleting an album while its photos are loading no longer crashes Poimi.
+- Deleting your only album after opening it no longer crashes Poimi.
+- On iPad, reopening an album and saving again while the first save is in progress
+  adds your new picks to the same album in Photos without creating a duplicate.
+- Saving directly from Overview now shows how many photos and videos you reviewed
+  on days you marked done, even if you haven't opened a day in this session.
+- The "Reset all progress" confirmation button now shows how many picks you'll lose
+  (for example, "Discard 34 picks") instead of displaying formatting codes.
 
 ## [1.1.0] — 2026-10-15
 

@@ -3337,6 +3337,72 @@
           }
         }
       }
+    },
+    "Deleting albums": {
+      "comment": "What's New 1.1.1 highlight, authored from CHANGELOG.md.",
+      "localizations": {
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albumin poistaminen"
+          }
+        }
+      }
+    },
+    "Poimi no longer crashes when you delete your only album or one that’s still loading photos.": {
+      "comment": "What's New 1.1.1 highlight, authored from CHANGELOG.md.",
+      "localizations": {
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poimi ei enää kaadu, kun poistat ainoan albumisi tai albumin, jonka kuvia vielä ladataan."
+          }
+        }
+      }
+    },
+    "Saving on iPad": {
+      "comment": "What's New 1.1.1 highlight, authored from CHANGELOG.md.",
+      "localizations": {
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallentaminen iPadilla"
+          }
+        }
+      }
+    },
+    "If you save again while a save is in progress, Poimi adds your new picks to the same album in Photos.": {
+      "comment": "What's New 1.1.1 highlight, authored from CHANGELOG.md.",
+      "localizations": {
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jos tallennat albumin uudelleen kesken tallennuksen, uudet poiminnat lisätään samaan albumiin Kuvat-apissa."
+          }
+        }
+      }
+    },
+    "Clearer counts": {
+      "comment": "What's New 1.1.1 highlight, authored from CHANGELOG.md.",
+      "localizations": {
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selkeämmät tiedot"
+          }
+        }
+      }
+    },
+    "Saving from Overview now shows how many photos and videos you reviewed. When you reset progress, the confirmation button shows how many picks you’ll lose.": {
+      "comment": "What's New 1.1.1 highlight, authored from CHANGELOG.md.",
+      "localizations": {
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yleisnäkymästä tallennettaessa näet nyt, kuinka monta kuvaa ja videota olet käynyt läpi. Kun nollaat edistymisen, vahvistuspainike kertoo, montako poimintaa menetät."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -1,6 +1,3 @@
-Lisää tapoja käydä albumit läpi:
-
-• Tarkastele vain kuvia, kuvia ja videoita tai vain videoita. Vaihtaminen säilyttää poimintasi ja valmiiksi merkityt päivät.
-• Merkitse kaikki päivät keskeneräisiksi ja käy albumi uudelleen läpi menettämättä poimintojasi. Edistymisen nollaus kertoo nyt selvästi, mitä se tyhjentää.
-• Kuvanäkymä avautuu iPadilla suurempana, eivätkä edellisen päivän kuvat enää näy sivupalkin läpi.
-• Viereisten päivien kuvia ladataan etukäteen, jotta vaihtaminen olisi nopeampaa. Tahtiarvio pysyy oikeana kaikilla mediasuodattimilla.
+• Poimi ei enää kaadu, kun poistat ainoan albumisi tai albumin, jonka kuvia vielä ladataan.
+• Jos tallennat albumin uudelleen kesken tallennuksen, uudet poiminnat lisätään samaan albumiin Kuvat-apissa.
+• Yleisnäkymästä tallennettaessa näet nyt, kuinka monta kuvaa ja videota olet käynyt läpi. Kun nollaat edistymisen, vahvistuspainike kertoo, montako poimintaa menetät.
