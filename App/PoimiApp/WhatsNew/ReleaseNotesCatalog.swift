@@ -57,10 +57,16 @@ enum ReleaseNotesCatalog {
             highlights: [
                 .init(symbol: "trash",
                       headline: "Deleting albums",
-                      detail: "Poimi no longer crashes when you delete your only album or one that’s still loading photos."),
+                      detail: """
+                        Poimi no longer crashes when you delete your only album \
+                        or one that’s still loading photos.
+                        """),
                 .init(symbol: "ipad",
                       headline: "Saving on iPad",
-                      detail: "If you save again while a save is in progress, Poimi adds your new picks to the same album in Photos."),
+                      detail: """
+                        If you save again while a save is in progress, \
+                        Poimi adds your new picks to the same album in Photos.
+                        """),
                 .init(symbol: "checklist",
                       headline: "Clearer counts",
                       detail: """
