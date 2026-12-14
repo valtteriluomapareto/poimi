@@ -147,9 +147,9 @@ guard or a reviewer.
 # Pure domain — fast, headless, no simulator:
 swift test --package-path Curation
 
-# App + integration tier — needs an iOS 26 simulator (e.g. "iPhone 17 Pro"):
+# App + integration tier — Xcode 27.2 and an iOS 26 or 27 simulator:
 xcodebuild test -project App/PoimiApp.xcodeproj -scheme PoimiApp -configuration Debug \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'   # any iOS 26 runtime
+  -destination 'platform=iOS Simulator,name=iPhone 17'   # any iOS 26 or 27 runtime
 
 # Release build (proves DEBUG-only harness compiles out):
 xcodebuild build -project App/PoimiApp.xcodeproj -scheme PoimiApp -configuration Release \
@@ -205,8 +205,8 @@ All of `App/PoimiApp/Control/` is whole-file `#if DEBUG` (guarded).
 
 ## CI gates (every PR, all green to merge)
 
-Checkout → select Xcode 26 → SwiftLint → `Curation` tests → the guard self-tests + the guards →
-version/changelog/TestFlight-trigger guards → Release build → app build + integration tests on an iOS 26 sim →
+Checkout → select Xcode 27.2 → SwiftLint → `Curation` tests → the guard self-tests + the guards →
+version/changelog/TestFlight-trigger guards → Release build → app build + integration tests on an iOS 27 sim →
 an **advisory coverage summary** (not a gate — #110). Defined in `.github/workflows/ci.yml`, which
 carries a `paths-ignore` for `website/**` so website-only changes skip the Swift CI. The site has its
 own workflows: `website-ci.yml` (build check) and `deploy-website.yml` (build + deploy to GitHub

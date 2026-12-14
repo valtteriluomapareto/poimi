@@ -190,6 +190,16 @@ gh secret list --env testflight
 
 ## 5. Running a deploy
 
+CI and TestFlight use the `xcode-27` runner and [the same Xcode selector](../../Scripts/select-ci-xcode.sh).
+The selector pins Xcode 27.2 and verifies the iPhoneOS SDK before building. When updating the pin,
+check that the [runner image](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)
+also includes the matching iOS simulator runtime and an iPhone 17.
+
+Both lanes check the exported IPA before any upload. [Apple’s April 2027 requirement](https://developer.apple.com/app-store/submitting/)
+means the build must use the iOS 27 SDK or later. Poimi keeps its minimum OS at 26.0. To check a
+downloaded artifact locally, run `python3 Scripts/check-ipa-sdk.py build/PoimiApp.ipa`. To replace a
+previously uploaded binary, dispatch a new beta run for a fresh build number and retest that build.
+
 ### 5.1 Validate signing first (`build_only`, no upload)
 ```sh
 gh workflow run testflight.yml -f lane=build_only        # runs from the default branch (main)

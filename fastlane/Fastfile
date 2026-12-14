@@ -327,6 +327,10 @@ platform :ios do
       }
     )
 
+    # Check the exact file beta will upload, including when fastlane runs outside Actions.
+    guard = File.expand_path("../Scripts/check-ipa-sdk.py", FastlaneCore::FastlaneFolder.path)
+    sh("python3", guard, lane_context[SharedValues::IPA_OUTPUT_PATH])
+
     UI.success("Archived #{OUTPUT_NAME}.ipa — #{marketing_version} (#{build_number}).")
   end
 

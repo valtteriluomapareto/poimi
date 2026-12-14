@@ -151,6 +151,9 @@ assert "prefix '## [1.0.10]' does not satisfy 1.0.1" "${d}" check-changelog.sh n
 rm -f "${d}/CHANGELOG.md"
 assert "missing CHANGELOG.md fails" "${d}" check-changelog.sh nonzero
 
+echo "== check-ipa-sdk.py =="
+python3 "${GUARDS_DIR}/tests/test_ipa_sdk.py" || fails=$((fails + 1))
+
 echo
 if [ "${fails}" -eq 0 ]; then
     echo "OK: all guard self-tests passed (each guard passes clean + fails on a violation)."

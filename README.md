@@ -65,8 +65,8 @@ adopt a generator.
 
 ## Requirements
 
-- **Xcode 26.x** with the **iOS 26 SDK** and an **iOS 26 simulator runtime** installed.
-- Swift 6 toolchain (ships with Xcode 26). Both the package and the app build in
+- **Xcode 27.2** with the **iOS 27.2 SDK** to match CI and TestFlight. The app still runs on iOS and iPadOS 26.0 or later.
+- Swift 6 toolchain (ships with Xcode 27). Both the package and the app build in
   **Swift 6 language mode with strict (`complete`) concurrency**.
 
 ## Build & run the app
@@ -75,7 +75,7 @@ Open the workspace in Xcode and run:
 
 ```sh
 open Poimi.xcworkspace
-# select the PoimiApp scheme + an iOS 26 simulator (e.g. iPhone 17), then ⌘R
+# select the PoimiApp scheme + an iOS 26 or 27 simulator (e.g. iPhone 17), then ⌘R
 ```
 
 Or from the command line (no signing needed for the simulator):
@@ -84,7 +84,7 @@ Or from the command line (no signing needed for the simulator):
 xcodebuild \
   -project App/PoimiApp.xcodeproj \
   -scheme PoimiApp \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -destination 'platform=iOS Simulator,name=iPhone 17' \
   build CODE_SIGNING_ALLOWED=NO
 ```
 
@@ -100,12 +100,12 @@ The pure `Curation` package runs headlessly — no simulator required:
 swift test --package-path Curation
 ```
 
-The app's integration tier (stores + the deterministic `FakePhotoLibrary`) runs on an iOS 26
+The app's integration tier (stores + the deterministic `FakePhotoLibrary`) runs on an iOS 26 or 27
 simulator via Swift Testing:
 
 ```sh
 xcodebuild test -project App/PoimiApp.xcodeproj -scheme PoimiApp -configuration Debug \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'   # any iOS 26 simulator
+  -destination 'platform=iOS Simulator,name=iPhone 17'   # any iOS 26 or 27 simulator
 ```
 
 ## CI guards
@@ -125,7 +125,7 @@ the build if violated:
 `./Scripts/tests/guard-selftests.sh` backs them: it proves each guard passes a clean tree **and**
 fails an injected violation, so a guard that silently stopped matching can't pass CI forever.
 
-The full pipeline (lint → `Curation` tests → guards → Release build → app tests on an iOS 26
+The full pipeline (lint → `Curation` tests → guards → Release build → app tests on an iOS 27
 sim) is in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## TestFlight deploy (fastlane)
