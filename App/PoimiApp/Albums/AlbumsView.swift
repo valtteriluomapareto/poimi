@@ -12,6 +12,7 @@ import SwiftUI
 import Curation
 
 struct AlbumsView: View {
+    @Environment(SelectionStore.self) private var selection
     @Environment(ProjectStore.self) private var store
     @Environment(AppCoordinator.self) private var coordinator
     @Environment(AlbumActions.self) private var actions
@@ -111,7 +112,7 @@ struct AlbumsView: View {
         } message: { pending in
             let project = pending.project
             Text("""
-                Removes the album and its ^[\(project.persistedPickedCount) pick](inflect: true). \
+                Removes the album and its ^[\(selection.pickedCount(for: project)) pick](inflect: true). \
                 Your Photos library isn’t touched.
                 """)
         }
@@ -123,13 +124,13 @@ struct AlbumsView: View {
             Button(role: .destructive) {
                 actions.confirm(pending.confirmation)
             } label: {
-                Text(ResetConfirmTitle.text(picks: pending.project.persistedPickedCount))
+                Text(ResetConfirmTitle.text(picks: selection.pickedCount(for: pending.project)))
             }
             Button("Cancel", role: .cancel) {}
         } message: { pending in
             let project = pending.project
             Text("""
-                Discards ^[\(project.persistedPickedCount) pick](inflect: true), every day mark and the \
+                Discards ^[\(selection.pickedCount(for: project)) pick](inflect: true), every day mark and the \
                 export history for “\(project.title)”. The Photos album it created is not touched.
                 """)
         }

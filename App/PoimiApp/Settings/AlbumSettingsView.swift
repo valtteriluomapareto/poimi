@@ -282,15 +282,7 @@ struct AlbumSettingsView: View {
         AlbumConfirmation(kind: kind, album: project.id, origin: .albumSettings)
     }
 
-    /// The pick count to quote in the destructive dialogs. Prefers the LIVE count while this album is
-    /// the hydrated one (so it reflects taps not yet flushed), and falls back to the persisted set
-    /// otherwise — a dialog whose whole job is to state the cost honestly shouldn't depend on an
-    /// invariant held by whoever pushed this screen.
-    private var pickedCount: Int {
-        selection.activeProjectID == project.persistentModelID
-            ? selection.progress.picked
-            : project.persistedPickedCount
-    }
+    private var pickedCount: Int { selection.pickedCount(for: project) }
 
     /// Delete the project record and return to the album library (`AlbumActions.delete`: the live stores
     /// let go first, so nothing holds the dangling project). Flags `isDeleting` so teardown doesn't
