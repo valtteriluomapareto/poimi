@@ -26,6 +26,30 @@ struct SelectionStoreTests {
         store.create(title: title, rangeStart: TestDates.year2025Start, rangeEnd: TestDates.year2025End, targetCount: target)
     }
 
+    @Test("confirmation counts include pending picks and unpicks only for their own album")
+    func confirmationCountsBeforeFlush() throws {
+        let (projects, selection) = try makeStores()
+        let current = project(projects, "Current")
+        let other = project(projects, "Other")
+        selection.activate(other)
+        selection.select(["x", "y"])
+        selection.activate(current)   // saves the other album
+        defer { selection.deactivate() }
+
+        selection.toggle("z")
+        #expect(selection.pickedCount(for: current) == 1)
+        #expect(selection.pickedCount(for: other) == 2)
+        #expect(selection.hasPendingFlush)
+        #expect(current.persistedPickedCount == 0)
+
+        selection.flushNow()
+        selection.toggle("z")
+        #expect(selection.pickedCount(for: current) == 0)
+        #expect(selection.pickedCount(for: other) == 2)
+        #expect(selection.hasPendingFlush)
+        #expect(current.persistedPickedCount == 1)
+    }
+
     @Test("a tap mutates the in-memory set but does NOT write per-tap — durability is debounced (D15)")
     func noPerTapWrite() throws {
         let (projects, selection) = try makeStores()   // 60s debounce — the timer won't fire in-test

@@ -88,6 +88,12 @@ final class SelectionStore {
         if activeProjectID == project.persistentModelID { deactivate() }
     }
 
+    /// Destructive confirmations must include pending taps, even after returning to Albums.
+    /// Only the hydrated album owns the live selection. Other albums use their saved snapshot.
+    func pickedCount(for project: CurationProject) -> Int {
+        activeProjectID == project.persistentModelID ? selected.count : project.persistedPickedCount
+    }
+
     func contains(_ id: String) -> Bool { selected.contains(id) }
 
     /// Toggle an asset's membership; returns whether it is now selected. Schedules a debounced
