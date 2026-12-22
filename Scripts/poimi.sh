@@ -24,6 +24,7 @@
 # (.claude/skills/poimi-control/SKILL.md). A bad fixture/route is refused with the app's own message.
 #
 # Environment: SIM_NAME (default "iPhone 17 Pro"), IPAD_SIM_NAME (default "iPad Pro 13-inch (M5)"),
+# POIMI_LANGUAGE (optional en or fi, applies to launch and relaunch in this environment),
 # SHOT_SETTLE (seconds after idle before a screenshot, default 1), REPLY_TIMEOUT (seconds a request
 # waits for its reply, default 30; a `wait` gets its own timeout on top).
 #
@@ -200,7 +201,8 @@ start_app() {
     log "Launching: $*"
     date '+%Y-%m-%d %H:%M:%S' > "${WORK_DIR}/launched-${sim}"
     # TZ pins the process time zone to UTC from the first instruction (the app also sets it).
-    SIMCTL_CHILD_TZ=UTC xcrun simctl launch "${sim}" "${POIMI_BUNDLE_ID}" "$@" >/dev/null
+    SIMCTL_CHILD_TZ=UTC xcrun simctl launch "${sim}" "${POIMI_BUNDLE_ID}" "$@" \
+        ${language_args[@]+"${language_args[@]}"} >/dev/null
 
     # The app writes its first state.json only once the route (and viewer) are applied, so this
     # returns with the launch done — or with its launchError.
@@ -458,6 +460,14 @@ cmd_logs() {
     xcrun simctl spawn "${sim}" log show \
         --predicate "subsystem == \"${POIMI_BUNDLE_ID}\"" --last "${last}" --style compact
 }
+
+# Validate before touching an existing simulator session.
+case "${POIMI_LANGUAGE:-}" in
+    en) language_args=(-AppleLanguages "(en)" -AppleLocale en_US) ;;
+    fi) language_args=(-AppleLanguages "(fi)" -AppleLocale fi_FI) ;;
+    "") language_args=() ;;
+    *) die "POIMI_LANGUAGE must be en or fi" ;;
+esac
 
 command="${1:-}"
 [ "$#" -gt 0 ] && shift

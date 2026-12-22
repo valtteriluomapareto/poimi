@@ -172,6 +172,49 @@ struct ControlExportGateTests {
 @Suite("Control plane: break on purpose — relaunch (#300)")
 struct ControlRelaunchTests {
 
+    @Test("Save from Overview after relaunch: two done days, five reviewed, two picked, 40% kept")
+    func overviewStatsAfterRelaunch() async throws {
+        let paths = ControlHarness.temporaryPaths()
+        let first = ControlHarness(.emptyLibrary, paths: paths)
+        await first.runtime.bootstrap()
+        for (day, count) in [("2025-01-06", 2), ("2025-01-07", 3)] {
+            let add = #"{"op":"library.addPhotos","day":"\#(day)","count":\#(count)}"#
+            try #require(try await first.fixtureOp(add).isAccepted)
+        }
+        try #require(try await first.send(#"{"type":"nav.openAlbum","album":"album-1"}"#).isAccepted)
+        await first.settled()
+        try #require(try await first.send(#"{"type":"nav.openReview","album":"album-1"}"#).isAccepted)
+        await first.settled()
+        for photo in ["a-0001", "a-0003"] {
+            try #require(try await first.send(#"{"type":"selection.toggle","photo":"\#(photo)"}"#).isAccepted)
+        }
+        // Both quiet days belong to one cluster.
+        try #require(try await first.send(#"{"type":"done.toggle","day":"2025-01-06"}"#).isAccepted)
+        try #require(try await first.fixtureOp(#"{"op":"flush"}"#).isAccepted)
+        await first.settled()
+
+        let second = ControlHarness(.emptyLibrary, paths: paths, relaunch: true)
+        await second.runtime.bootstrap()
+        try #require(try await second.send(#"{"type":"nav.openAlbum","album":"album-1"}"#).isAccepted)
+        await second.settled()
+        #expect(second.value("nav.screen") == .value(.string("overview")))
+        #expect(second.int("active.scan.candidates") == 5)
+        #expect(second.int("active.done.days") == 2)
+        #expect(second.int("active.selection.count") == 2)
+
+        // Never open the grid in this process. Overview alone must supply ExportView's inputs.
+        try #require(try await second.send(#"{"type":"nav.openExport"}"#).isAccepted)
+        await second.expectWait([("active.export.phase", .eq, .string("done")), ("idle", .eq, .bool(true))])
+        #expect(second.int("library.albumsCreated") == 1)
+        #expect(second.int("active.export.total") == 2)
+        let stats = CompletionStats(dayByID: second.graph.session.reviewDayByID,
+                                    doneDays: second.done.doneDays, selection: second.selection.selected)
+        #expect(stats.markedDone == 5)
+        #expect(stats.totalPicked == 2)
+        #expect(stats.fractionKept == 0.4)
+        withExtendedLifetime(first) {}
+    }
+
     /// D15's accepted loss window, made concrete: a pick that was flushed survives a kill; a pick still
     /// inside the debounce window does not. (`simctl terminate` delivers no scene-phase change, so nothing
     /// flushes on the way down. In-process, the first run is kept alive but never used again — as a killed
